@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YatraAI - Smart Tourism Platform</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f7f6; color: #333; }
+        header { background: #003366; color: white; padding: 1.5rem; text-align: center; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { color: #003366; margin-bottom: 1rem; }
+        label { font-weight: bold; display: block; margin-top: 0.5rem; }
+        select, input, button { width: 100%; padding: 0.75rem; margin-top: 0.5rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+        button { background-color: #ff6600; color: white; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { background-color: #e05500; }
+        .results { display: none; margin-top: 1rem; padding: 1rem; background: #eef6ff; border-left: 5px solid #003366; }
+        .badge { background: #28a745; color: white; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>YatraAI: Smart Tourism & Hotel Ecosystem</h1>
+        <p>AICTE SIH26204 - Prototype Dashboard</p>
+    </header>
+
+    <div class="container">
+        <!-- Interactive Smart Router Form -->
+        <div class="card">
+            <h2>AI Route & Hotel Dynamic Planner</h2>
+            <label for="destination">Select Destination:</label>
+            <select id="destination">
+                <option value="jaipur">Jaipur, Rajasthan</option>
+                <option value="kerala">Munnar, Kerala</option>
+                <option value="varanasi">Varanasi, UP</option>
+            </select>
+
+            <label for="travelType">Travel Preference:</label>
+            <select id="travelType">
+                <option value="heritage">Heritage & Culture</option>
+                <option value="budget">Budget & Off-Beat Local</option>
+                <option value="eco">Eco-Friendly & Sustainable</option>
+            </select>
+
+            <button onclick="generatePlan()">Generate Smart AI Itinerary</button>
+        </div>
+
+        <!-- Dynamic Output Display -->
+        <div id="output" class="card results">
+            <h3 id="planTitle">Generated Itinerary</h3>
+            <p id="crowdStatus" style="margin: 0.5rem 0;"></p>
+            <hr><br>
+            <h4>Recommended Local Hotels (Off-Peak Discount Applied):</h4>
+            <ul id="hotelList" style="margin-left: 1.5rem; margin-bottom: 1rem;"></ul>
+            <h4>Smart Smart Itinerary Route:</h4>
+            <p id="routeDetails"></p>
+        </div>
+    </div>
+
+    <script>
+        function generatePlan() {
+            const dest = document.getElementById('destination').value;
+            const type = document.getElementById('travelType').value;
+            const output = document.getElementById('output');
+            
+            let hotels = [];
+            let route = "";
+            let crowd = "";
+
+            if (dest === "jaipur") {
+                crowd = "Live Traffic AI: Amer Fort is currently 85% full. Rerouting to local hotspots.";
+                hotels = ["Royal Heritage Haveli (15% Off - Off Peak Deal)", "Local Inn Homestay <span class='badge'>Eco-Verified</span>"];
+                route = "Morning: Hawa Mahal → Afternoon: Anokhi Museum (Off-beat) → Evening: Chokhi Dhani Local Crafts Market.";
+            } else if (dest === "kerala") {
+                crowd = "Live Traffic AI: Peak Tea Garden routes clear. Optimal booking conditions.";
+                hotels = ["Green Valley Eco Resort (20% Off)", "Munnar Spice Homestay"];
+                route = "Morning: Ripple Waterfalls → Afternoon: Local Organic Tea Farm Tour → Evening: Cultural Kathakali Show.";
+            } else {
+                crowd = "Live Traffic AI: Main Ghats overcrowded. Recommending quiet cultural trail.";
+                hotels = ["Ganga View Heritage Guest House", "Varanasi Local Stay <span class='badge'>Eco-Verified</span>"];
+                route = "Morning: Sarnath Archaeological Site → Afternoon: Local Silk Weaving Village → Evening: Ghat Boat Ride.";
+            }
+
+            document.getElementById('planTitle').innerText = "Personalized AI Route for " + dest.toUpperCase();
+            document.getElementById('crowdStatus').innerHTML = "<strong>Status:</strong> " + crowd;
+            
+            const hotelUl = document.getElementById('hotelList');
+            hotelUl.innerHTML = "";
+            hotels.forEach(h => {
+                let li = document.createElement('li');
+                li.innerHTML = h;
+                hotelUl.appendChild(li);
+            });
+
+            document.getElementById('routeDetails').innerText = route;
+            output.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
